@@ -1,0 +1,10 @@
+{
+  "name": "plugin-libgourou",
+  "description": "Register Adobe devices and download DRM-free EPUBs from ACSM files using libgourou.",
+  "instructions": "After installing, use register_device with your Adobe ID email and password to activate a device. Then use download_book with an ACSM file to get a DRM-free EPUB.",
+  "init": {
+    "entrypoint": "init.py",
+    "async": true
+  },
+  "config": {}
+}

@@ -1,0 +1,11 @@
+{
+  "name": "download_book",
+  "description": "Download and decrypt an EPUB from an ACSM file. Requires a registered device (use register_device first).",
+  "entrypoint": "run.py",
+  "parameters": {
+    "acsm_file": {
+      "type": "file",
+      "description": "The .acsm file to fulfill and decrypt."
+    }
+  }
+}

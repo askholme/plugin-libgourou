@@ -1,0 +1,15 @@
+{
+  "name": "register_device",
+  "description": "Register an Adobe device using an Adobe ID email and password. Must be done once before downloading books.",
+  "entrypoint": "run.py",
+  "parameters": {
+    "username": {
+      "type": "string",
+      "description": "Adobe ID email address."
+    },
+    "password": {
+      "type": "string",
+      "description": "Adobe ID password."
+    }
+  }
+}
