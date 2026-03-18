@@ -46,8 +46,8 @@ ar crs libgourou.a obj/*.o lib/updfparser/libupdfparser.a
 
 # Build CLI utilities.
 cd utils
-UTIL_CXXFLAGS="-Wall -fPIC -I../include -I../lib/pugixml/src/ -I../lib/updfparser/include -I. -O2"
-UTIL_LDFLAGS="-L.. -lgourou -L../lib/updfparser -lupdfparser -lcurl -lzip -lcrypto -lz"
+UTIL_CXXFLAGS="-Wall -fPIC -I../include -I../lib/pugixml/src/ -I../lib/updfparser/include -I. -I/usr/local/include -O2"
+UTIL_LDFLAGS="-L.. -lgourou -L../lib/updfparser -lupdfparser -L/usr/local/lib -Wl,-Bstatic -lcurl -lzip -lssl -lcrypto -lz -Wl,-Bdynamic -lpthread -ldl"
 
 g++ $UTIL_CXXFLAGS -c drmprocessorclientimpl.cpp -o drmprocessorclientimpl.o
 g++ $UTIL_CXXFLAGS -c utils_common.cpp -o utils_common.o

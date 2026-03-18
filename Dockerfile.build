@@ -1,0 +1,38 @@
+FROM node:22-slim
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    git build-essential ca-certificates cmake wget pkg-config \
+    libssl-dev zlib1g-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+# Build libcurl from source (static, HTTP/HTTPS only, minimal deps)
+ENV CURL_VERSION=8.5.0
+RUN wget -q https://curl.se/download/curl-${CURL_VERSION}.tar.gz \
+    && tar xzf curl-${CURL_VERSION}.tar.gz && cd curl-${CURL_VERSION} \
+    && ./configure --disable-shared --enable-static --with-openssl \
+       --disable-ldap --disable-rtsp --disable-dict --disable-telnet \
+       --disable-tftp --disable-pop3 --disable-imap --disable-smb \
+       --disable-smtp --disable-gopher --disable-mqtt --disable-manual \
+       --disable-sspi --disable-ntlm --disable-ntlm-wb \
+       --without-brotli --without-zstd --without-libidn2 \
+       --without-libpsl --without-libssh2 --without-librtmp \
+       --without-nghttp2 --without-nghttp3 \
+    && make -j$(nproc) && make install
+
+# Build libzip from source (static, zlib + openssl only)
+ENV LIBZIP_VERSION=1.10.1
+RUN wget -q https://libzip.org/download/libzip-${LIBZIP_VERSION}.tar.gz \
+    && tar xzf libzip-${LIBZIP_VERSION}.tar.gz && cd libzip-${LIBZIP_VERSION} \
+    && mkdir build && cd build \
+    && cmake .. -DBUILD_SHARED_LIBS=OFF \
+       -DENABLE_BZIP2=OFF -DENABLE_LZMA=OFF -DENABLE_ZSTD=OFF \
+       -DENABLE_COMMONCRYPTO=OFF -DENABLE_GNUTLS=OFF -DENABLE_MBEDTLS=OFF \
+       -DENABLE_OPENSSL=ON -DENABLE_WINDOWS_CRYPTO=OFF \
+       -DBUILD_TOOLS=OFF -DBUILD_REGRESS=OFF -DBUILD_EXAMPLES=OFF -DBUILD_DOC=OFF \
+    && make -j$(nproc) && make install
+
+WORKDIR /build
+COPY libgourou.tgz build.sh ./
+RUN chmod +x build.sh && ./build.sh
+
+# Binaries are now in /build/bin/
