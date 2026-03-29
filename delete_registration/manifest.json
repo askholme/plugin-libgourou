@@ -1,0 +1,6 @@
+{
+  "name": "delete_registration",
+  "description": "Remove existing Adobe device credentials so a new registration or credential upload can be performed.",
+  "entrypoint": "run.py",
+  "parameters": {}
+}

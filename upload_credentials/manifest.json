@@ -1,0 +1,19 @@
+{
+  "name": "upload_credentials",
+  "description": "Upload pre-existing Adobe device credentials to the plugin. An alternative to register_device when you already have device.xml, devicesalt, and activation.xml from a prior Adobe device registration.",
+  "entrypoint": "run.py",
+  "parameters": {
+    "device_xml": {
+      "type": "file",
+      "description": "The device.xml file from an Adobe device registration."
+    },
+    "devicesalt": {
+      "type": "file",
+      "description": "The devicesalt file (16-byte device key) from an Adobe device registration."
+    },
+    "activation_xml": {
+      "type": "file",
+      "description": "The activation.xml file from an Adobe device registration."
+    }
+  }
+}

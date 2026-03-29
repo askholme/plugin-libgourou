@@ -33,13 +33,16 @@ def main() -> None:
     # Adept credentials directory at plugin root
     adept_dir = (tool_dir / "../.adept").resolve()
 
-    # If already registered, skip to avoid hitting Adobe's device limit
+    # If already registered, refuse to avoid hitting Adobe's device limit
     if (adept_dir / "activation.xml").exists():
         json.dump(
-            {"status": "ok", "message": "Device is already registered."},
+            {
+                "status": "error",
+                "message": "Device credentials already exist. Use delete_registration to remove them first.",
+            },
             sys.stdout,
         )
-        return
+        sys.exit(1)
 
     adept_dir.mkdir(parents=True, exist_ok=True)
 
